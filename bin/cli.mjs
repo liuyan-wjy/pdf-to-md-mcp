@@ -13,6 +13,22 @@ function authHeaders(extra = {}) {
   return headers;
 }
 
+function parseMcpBody(text, contentType) {
+  if (!text.trim()) return null;
+  if (contentType.includes('text/event-stream') || text.startsWith('event:') || text.startsWith('data:')) {
+    const dataLines = text
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith('data:'))
+      .map((line) => line.slice(5).trim())
+      .filter(Boolean);
+    if (dataLines.length === 0) return null;
+    return dataLines.length === 1
+      ? JSON.parse(dataLines[0])
+      : dataLines.map((line) => JSON.parse(line));
+  }
+  return JSON.parse(text);
+}
+
 async function postMcp(payload) {
   const res = await fetch(MCP_URL, {
     method: 'POST',
@@ -26,7 +42,7 @@ async function postMcp(payload) {
   if (!res.ok) {
     throw new Error(`MCP HTTP ${res.status}: ${text}`);
   }
-  return text ? JSON.parse(text) : null;
+  return parseMcpBody(text, res.headers.get('content-type') || '');
 }
 
 async function runDiscover() {
@@ -148,10 +164,10 @@ function printHelp() {
   console.log(`pdf-to-md-mcp — Remote MCP client & CLI bridge for https://pdf-to-md.app
 
 Commands:
-  discover                          List live tools from https://pdf-to-md.app/mcp (no auth required)
-  stdio                             Bridge stdio JSON-RPC to hosted Streamable HTTP /mcp
+  discover                              List live tools from https://pdf-to-md.app/mcp (no auth required)
+  stdio                                 Bridge stdio JSON-RPC to hosted Streamable HTTP /mcp
   convert <file> [--mode standard|ocr]  Upload a local PDF/image and print Markdown (requires PDFTOMD_API_KEY)
-  url <https-url> [--render-js]     Convert a public HTTPS webpage to clean Markdown
+  url <https-url> [--render-js]         Convert a public HTTPS webpage to clean Markdown
 `);
 }
 
