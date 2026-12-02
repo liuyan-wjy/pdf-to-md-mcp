@@ -1,0 +1,37 @@
+{
+  "name": "pdf-to-md-mcp",
+  "version": "1.0.0",
+  "description": "Remote Streamable HTTP MCP client, stdio bridge, and zero-dependency CLI for PDF to MD (https://pdf-to-md.app/mcp)",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://pdf-to-md.app/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liuyan-wjy/pdf-to-md-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pdf-to-markdown",
+    "pdf",
+    "markdown",
+    "ocr",
+    "claude",
+    "cursor",
+    "rag",
+    "streamable-http"
+  ],
+  "bin": {
+    "pdf-to-md-mcp": "./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "bin/",
+    "examples/",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ]
+}

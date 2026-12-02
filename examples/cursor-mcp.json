@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pdf-to-md": {
+      "url": "https://pdf-to-md.app/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_PDFTOMD_API_KEY"
+      }
+    }
+  }
+}
